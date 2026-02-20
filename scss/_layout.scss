@@ -1,0 +1,88 @@
+@import 'variables';
+@import 'mixins';
+
+// Grid layouts
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 $spacing-md;
+}
+
+// Features grid (3 columns)
+.features-grid {
+    @include grid(3, $spacing-lg);
+    
+    @include tablet {
+        @include grid(2, $spacing-md);
+    }
+    
+    @include mobile {
+        @include grid(1, $spacing-md);
+    }
+}
+
+// Values grid (4 columns)
+.values-grid {
+    @include grid(4, $spacing-md);
+    
+    @include tablet {
+        @include grid(2, $spacing-md);
+    }
+    
+    @include mobile {
+        @include grid(1, $spacing-sm);
+    }
+}
+
+// About grid (2 columns)
+.about-grid {
+    @include grid(2, $spacing-xl);
+    
+    @include mobile {
+        @include grid(1, $spacing-md);
+    }
+}
+
+// Contact grid (2 columns)
+.contact-grid {
+    @include grid(2, $spacing-xl);
+    
+    @include tablet {
+        @include grid(1, $spacing-lg);
+    }
+}
+
+// Footer grid (3 columns)
+.footer-content {
+    @include grid(3, $spacing-lg);
+    
+    @include tablet {
+        @include grid(2, $spacing-md);
+    }
+    
+    @include mobile {
+        @include grid(1, $spacing-md);
+    }
+}
+
+// Specials grid
+.specials-grid {
+    @include grid(3, $spacing-md);
+    
+    @include tablet {
+        @include grid(2, $spacing-md);
+    }
+    
+    @include mobile {
+        @include grid(1, $spacing-sm);
+    }
+}
+
+// Menu grid (for menu page)
+.menu-grid {
+    @include grid(2, $spacing-lg);
+    
+    @include mobile {
+        @include grid(1, $spacing-md);
+    }
+}

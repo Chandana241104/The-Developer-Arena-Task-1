@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Menu - Taste of Italy</title>
+    <link rel="stylesheet" href="css/main.css">
+    <style>
+        /* Additional menu-specific styles */
+        .menu-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            padding: 0 20px;
+        }
+        
+        .menu-intro p {
+            font-size: 1.1rem;
+            color: #666;
+            line-height: 1.8;
+        }
+        
+        .menu-category {
+            margin-bottom: 50px;
+        }
+        
+        .menu-category h2 {
+            color: #c41e3a;
+            border-bottom: 2px solid #f5deb3;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+        
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+        
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .menu-item-info {
+            flex: 1;
+        }
+        
+        .menu-item-info h3 {
+            margin: 0 0 5px;
+            color: #333;
+            font-size: 1.2rem;
+        }
+        
+        .menu-item-info p {
+            margin: 0;
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+        
+        .menu-item-price {
+            font-weight: bold;
+            color: #c41e3a;
+            font-size: 1.2rem;
+            margin-left: 15px;
+        }
+        
+        .dietary-icons {
+            margin-top: 5px;
+        }
+        
+        .dietary-icon {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            margin-right: 5px;
+        }
+        
+        .vegetarian {
+            background-color: #2e8b57;
+            color: white;
+        }
+        
+        .vegan {
+            background-color: #228b22;
+            color: white;
+        }
+        
+        .gluten-free {
+            background-color: #ffa500;
+            color: white;
+        }
+        
+        .spicy {
+            background-color: #c41e3a;
+            color: white;
+        }
+        
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .menu-tab {
+            padding: 12px 25px;
+            background-color: #f9f9f9;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            color: #666;
+            transition: all 0.3s;
+        }
+        
+        .menu-tab:hover {
+            background-color: #f5deb3;
+        }
+        
+        .menu-tab.active {
+            background-color: #c41e3a;
+            color: white;
+        }
+        
+        .menu-section {
+            display: none;
+        }
+        
+        .menu-section.active {
+            display: block;
+        }
+        
+        .chef-special {
+            border-left: 4px solid #c41e3a;
+        }
+        
+        .chef-special-tag {
+            display: inline-block;
+            background-color: #c41e3a;
+            color: white;
+            padding: 2px 10px;
+            border-radius: 3px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            margin-left: 10px;
+            text-transform: uppercase;
+        }
+        
+        @media (max-width: 768px) {
+            .menu-items {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .menu-item {
+                padding: 12px;
+            }
+            
+            .menu-tab {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+            
+            .menu-category h2 {
+                font-size: 1.5rem;
+            }
+            
+            .menu-item-info h3 {
+                font-size: 1.1rem;
+            }
+            
+            .menu-item-price {
+                font-size: 1.1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .menu-tabs {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 0 20px;
+            }
+            
+            .menu-tab {
+                text-align: center;
+            }
+            
+            .menu-intro p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <a href="index.html">Taste of Italy</a>
+            </div>
+            <button class="mobile-menu-btn" aria-label="Toggle menu">☰</button>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="menu.html" class="active">Menu</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <h1>Our Menu</h1>
+        </section>
+
+        <section class="menu-intro">
+            <p>Experience the authentic flavors of Italy with our carefully crafted dishes. Each recipe is passed down through generations and made with the freshest ingredients imported directly from Italy.</p>
+        </section>
+
+        <!-- Menu Tabs -->
+        <div class="menu-tabs">
+            <button class="menu-tab active" data-category="all">All Items</button>
+            <button class="menu-tab" data-category="appetizers">Appetizers</button>
+            <button class="menu-tab" data-category="pasta">Pasta</button>
+            <button class="menu-tab" data-category="main-courses">Main Courses</button>
+            <button class="menu-tab" data-category="pizza">Pizza</button>
+            <button class="menu-tab" data-category="desserts">Desserts</button>
+            <button class="menu-tab" data-category="wines">Wines</button>
+        </div>
+
+        <!-- Complete Menu Section -->
+        <div class="container">
+            <!-- Appetizers -->
+            <div class="menu-category" data-category="appetizers">
+                <h2>Antipasti (Appetizers)</h2>
+                <div class="menu-items">
+                    <div class="menu-item">
+                        <div class="menu-item-info">
+                            <h3>Bruschetta Classica <span class="chef-special-tag">Special</span></h3>
+                            <p>Toasted bread topped with fresh tomatoes, garlic, basil, and extra virgin olive oil</p>
+                            <div class="dietary-icons">
+                                <span class="dietary-icon vegetarian">Vegetarian</span>
+                                <span class="dietary-icon vegan">Vegan</span>
+                            </div>
+                        </div>
+                        <div class="menu-item-price">$9.99</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-info">
+                            <h3>Calamari Fritti</h3>
+                            <p>Crispy fried calamari served with marinara sauce and lemon wedges</p>
+                        </div>
+                        <div class="menu-item-price">$12.99</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-info">
+                            <h3>Caprese Salad</h3>
+                            <p>Fresh mozzarella, tomatoes, basil, balsamic glaze, and extra virgin olive oil</p>
+                            <div class="dietary-icons">
+                                <span class="dietary-icon vegetarian">Vegetarian</span>
+                                <span class="dietary-icon gluten-free">Gluten-Free</span>
+                            </div>
+                        </div>
+                        <div class="menu-item-price">$11.99</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-info">
+                            <h3>Arancini <span class="chef-special-tag">Special</span></h3>
+                            <p>Fried rice balls stuffed with mozzarella, peas, and ragu sauce</p>
+                        </div>
+                        <div class="menu-item-price">$10.99</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-info">
+                            <h3>Prosciutto e Melone</h3>
+                            <p>Thinly sliced Parma ham with fresh cantaloupe</p>
+                            <div class="dietary-icons">
+                                <span class="dietary-icon gluten-free">Gluten-Free</span>
+                            </div>
+                        </div>
+                        <div class="menu-item-price">$13.99</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-info">
+                            <h3>Garlic Bread</h3>
+                            <p>Toasted bread with garlic butter and herbs</p>
+                            <div class="dietary-icons">
+                                <span class="dietary-icon vegetarian">Vegetarian</span>
+                            </div>
+                        </div>
+                        <div class="menu-item-price">$6.99</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pasta Section -->
+            <div class="menu-category" data-category="pasta">
+                <h2>Pasta</h2>
+                <div class="menu-items">
+                    <div class="menu-item chef-special">
+                        <div class="menu-item-info">
+                            <h3>Spaghetti Carbonara <span class="chef-special-tag">Chef's Special</span></h3>
+                            <p>Traditional Roman pasta with eggs, pecorino cheese, guanciale, and black pepper</p>
+                        </div>
+                        <div class="menu-item-price">$16.99</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-info">
+                            <h3>Fettuccine Alfredo</h3>
+                            <p>Homemade fettuccine in a creamy Parmesan sauce</p>
+                            <div class="dietary-icons">
+                                <span class="dietary-icon vegetarian">Vegetarian</span>
+                            </div>
+                        </div>
+                        <div class="menu-item-price">$15.99</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-info">
+                            <h3>Lasagna Classica</h3>
+                            <p>Layered pasta with ragu, béchamel sauce, and Parmigiano-Reggiano</p>
+                        </div>
+                        <div class="menu-item-price">$17.99</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-info">
+                            <h3>Penne all'Arrabbiata <span class="chef-special-tag">Spicy</span></h3>
+                            <p>Penne pasta in a spicy tomato sauce with garlic and fresh parsley</p>
+                            <div class="dietary-icons">
+                                <span class="dietary-icon vegetarian">Vegetarian</span>
+                                <span class="dietary-icon vegan">Vegan</span>
+                                <span class="dietary-icon spicy">Spicy</span>
+                            </div>
+                        </div>
+                        <div class="menu-item-price">$14.99</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-info">
+                            <h3>Ravioli di Ricotta e Spinaci</h3>
+                            <p>Homemade ravioli filled with ricotta and spinach, served with sage butter sauce</p>
+                            <div class="dietary-icons">
+                                <span class="dietary-icon vegetarian">Vegetarian</span>
+                            </div>
+                        </div>
+                        <div class="menu-item-price">$16.99</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-info">
+                            <h3>Gnocchi al Pesto</h3>
+                            <p>Potato gnocchi with homemade basil pesto, pine nuts, and cherry tomatoes</p>
+                            <div class="dietary-icons">
+                                <span class="dietary-icon vegetarian">Vegetarian</span>
+                            </div>
+                        </div>
+                        <div class="menu-item-price">$15.99</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Courses -->
+            <div class="menu-category" data-category="main-courses">
+                <h2>Secondi (Main Courses)</h2>
+                <div class="menu-items">
+                    <div class="menu-item">
+                        <div class="menu-item-info">
+                            <h3>Saltimbocca alla Romana</h3>
+                            <p>Veal cutlets topped with prosciutto and sage, cooked in white wine sauce</p>
+                        </div>
+                        <div class="menu-item-price">$24.99</div>
+                    </div>
+
+                    <div class="menu-item chef-special">
+                        <div class="menu-item-info">
+                            <h3>Osso Buco <span class="chef-special-tag">Chef's Special</span></h3>
+                            <p>Braised veal shanks cooked with vegetables, white wine, and broth, served with gremolata</p>
+                        </div>
+                        <div class="menu-item-price">$32.99</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-info">
+                            <h3>Pollo alla Cacciatora</h3>
+                            <p>Hunter-style chicken braised with tomatoes, onions, mushrooms, and herbs</p>
+                        </div>
+                        <div class="menu-item-price">$21.99</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-info">
+                            <h3>Melanzane alla Parmigiana</h3>
+                            <p>Baked eggplant layered with tomato sauce, mozzarella, and Parmesan</p>
+                            <div class="dietary-icons">
+                                <span class="dietary-icon vegetarian">Vegetarian</span>
+                            </div>
+                        </div>
+                        <div class="menu-item-price">$18.99</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-info">
+                            <h3>Bistecca alla Fiorentina</h3>
+                            <p>Grilled T-bone steak seasoned with olive oil, rosemary, and salt</p>
+                        </div>
+                        <div class="menu-item-price">$42.99</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-info">
+                            <h3>Branzino al Forno</h3>
+                            <p>Roasted Mediterranean sea bass with cherry tomatoes, olives, and herbs</p>
+                            <div class="dietary-icons">
+                                <span class="dietary-icon gluten-free">Gluten-Free</span>
+                            </div>
+                        </div>
+                        <div class="menu-item-price">$28.99</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pizza Section -->
+            <div class="menu-category" data-category="pizza">
+                <h2>Pizza (Baked in Wood-Fired Oven)</h2>
+                <div class="menu-items">
+                    <div class="menu-item">
+                        <div class="menu-item-info">
+                            <h3>Margherita</h3>
+                            <p>San Marzano tomato sauce, fresh mozzarella, basil, and extra virgin olive oil</p>
+                            <div class="dietary-icons">
+                                <span class="dietary-icon vegetarian">Vegetarian</span>
+                            </div>
+                        </div>
+                        <div class="menu-item-price">$14.99</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-info">
+                            <h3>Quattro Formaggi</h3>
+                            <p>Mozzarella, gorgonzola, fontina, and Parmesan cheeses</p>
+                            <div class="dietary-icons">
+                                <span class="dietary-icon vegetarian">Vegetarian</span>
+                            </div>
+                        </div>
+                        <div class="menu-item-price">$17.99</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-info">
+                            <h3>Diavola <span class="chef-special-tag">Spicy</span></h3>
+                            <p>Tomato sauce, mozzarella, spicy salami, and chili peppers</p>
+                            <div class="dietary-icons">
+                                <span class="dietary-icon spicy">Spicy</span>
+                            </div>
+                        </div>
+                        <div class="menu-item-price">$16.99</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-info">
+                            <h3>Prosciutto e Funghi</h3>
+                            <p>Tomato sauce, mozzarella, prosciutto cotto, and mushrooms</p>
+                        </div>
+                        <div class="menu-item-price">$17.99</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-info">
+                            <h3>Vegetariana</h3>
+                            <p>Tomato sauce, mozzarella, bell peppers, mushrooms, olives, and artichokes</p>
+                            <div class="dietary-icons">
+                                <span class="dietary-icon vegetarian">Vegetarian</span>
+                            </div>
+                        </div>
+                        <div class="menu-item-price">$16.99</div>
+                    </div>
+
+                    <div class="menu-item chef-special">
+                        <div class="menu-item-info">
+                            <h3>Tartufo <span class="chef-special-tag">Chef's Special</span></h3>
+                            <p>Mozzarella, mushrooms, truffle oil, and Parmesan shavings</p>
+                            <div class="dietary-icons">
+                                <span class="dietary-icon vegetarian">Vegetarian</span>
+                            </div>
+                        </div>
+                        <div class="menu-item-price">$19.99</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Desserts -->
+            <div class="menu-category" data-category="desserts">
+                <h2>Dolci (Desserts)</h2>
+                <div class="menu-items">
+                    <div class="menu-item">
+                        <div class="menu-item-info">
+                            <h3>Tiramisu</h3>
+                            <p>Classic Italian dessert with espresso-soaked ladyfingers and mascarpone cream</p>
+                            <div class="dietary-icons">
+                                <span class="dietary-icon vegetarian">Vegetarian</span>
+                            </div>
+                        </div>
+                        <div class="menu-item-price">$8.99</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-info">
+                            <h3>Cannoli Siciliani</h3>
+                            <p>Crispy pastry shells filled with sweet ricotta cream and chocolate chips</p>
+                        </div>
+                        <div class="menu-item-price">$7.99</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-info">
+                            <h3>Panna Cotta</h3>
+                            <p>Vanilla bean custard served with mixed berry compote</p>
+                            <div class="dietary-icons">
+                                <span class="dietary-icon vegetarian">Vegetarian</span>
+                                <span class="dietary-icon gluten-free">Gluten-Free</span>
+                            </div>
+                        </div>
+                        <div class="menu-item-price">$7.99</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-info">
+                            <h3>Torta della Nonna</h3>
+                            <p>Grandma's cake - pastry crust filled with vanilla custard and pine nuts</p>
+                        </div>
+                        <div class="menu-item-price">$8.99</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-info">
+                            <h3>Gelato Misto</h3>
+                            <p>Selection of three Italian gelato flavors (chocolate, vanilla, pistachio, strawberry)</p>
+                            <div class="dietary-icons">
+                                <span class="dietary-icon vegetarian">Vegetarian</span>
+                            </div>
+                        </div>
+                        <div class="menu-item-price">$6.99</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-info">
+                            <h3>Affogato</h3>
+                            <p>Vanilla gelato "drowned" in a shot of hot espresso</p>
+                        </div>
+                        <div class="menu-item-price">$6.99</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wines -->
+            <div class="menu-category" data-category="wines">
+                <h2>Vini (Italian Wines)</h2>
+                <div class="menu-items">
+                    <div class="menu-item">
+                        <div class="menu-item-info">
+                            <h3>Chianti Classico (Riserva)</h3>
+                            <p>Tuscany - Sangiovese | Full-bodied with notes of cherry and leather</p>
+                        </div>
+                        <div class="menu-item-price">$12/$45</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-info">
+                            <h3>Barolo</h3>
+                            <p>Piedmont - Nebbiolo | Complex, tannic with rose and tar notes</p>
+                        </div>
+                        <div class="menu-item-price">$18/$75</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-info">
+                            <h3>Pinot Grigio</h3>
+                            <p>Veneto - Crisp, light-bodied with green apple and citrus notes</p>
+                        </div>
+                        <div class="menu-item-price">$9/$32</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-info">
+                            <h3>Brunello di Montalcino</h3>
+                            <p>Tuscany - Sangiovese | Rich, elegant with dark fruit and tobacco notes</p>
+                        </div>
+                        <div class="menu-item-price">$22/$95</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-info">
+                            <h3>Prosecco Superiore</h3>
+                            <p>Veneto - Glera | Sparkling with green apple and pear notes</p>
+                        </div>
+                        <div class="menu-item-price">$8/$28</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-info">
+                            <h3>Amarone della Valpolicella</h3>
+                            <p>Veneto - Corvina Blend | Full-bodied, rich with dried fruit notes</p>
+                        </div>
+                        <div class="menu-item-price">$15/$65</div>
+                    </div>
+                </div>
+                <p style="text-align: right; margin-top: 10px; color: #666; font-style: italic;">Prices shown: Glass/Bottle</p>
+            </div>
+        </div>
+
+        <!-- Additional Info Section -->
+        <section style="background-color: #f9f9f9; margin-top: 50px; padding: 40px 0;">
+            <div class="container">
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; text-align: center;">
+                    <div>
+                        <h3 style="color: #c41e3a;">🍽️ Private Dining</h3>
+                        <p>Available for special events and parties up to 30 guests</p>
+                    </div>
+                    <div>
+                        <h3 style="color: #c41e3a;">🥡 Takeout Available</h3>
+                        <p>Call ahead for pickup or order online</p>
+                    </div>
+                    <div>
+                        <h3 style="color: #c41e3a;">🌿 Dietary Restrictions</h3>
+                        <p>We accommodate vegetarian, vegan, and gluten-free diets</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Taste of Italy</h3>
+                <p>123 Main Street<br>City, ST 12345</p>
+                <p>Phone: (555) 123-4567</p>
+            </div>
+            <div class="footer-section">
+                <h3>Hours</h3>
+                <p>Monday - Thursday: 11am - 10pm</p>
+                <p>Friday - Saturday: 11am - 11pm</p>
+                <p>Sunday: 12pm - 9pm</p>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook">FB</a>
+                    <a href="#" aria-label="Instagram">IG</a>
+                    <a href="#" aria-label="Twitter">TW</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Taste of Italy. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Menu tab filtering functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabs = document.querySelectorAll('.menu-tab');
+            const categories = document.querySelectorAll('.menu-category');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // Remove active class from all tabs
+                    tabs.forEach(t => t.classList.remove('active'));
+                    
+                    // Add active class to clicked tab
+                    this.classList.add('active');
+                    
+                    // Get category to filter
+                    const category = this.getAttribute('data-category');
+                    
+                    // Show/hide categories based on selection
+                    categories.forEach(cat => {
+                        if (category === 'all') {
+                            cat.style.display = 'block';
+                        } else {
+                            if (cat.getAttribute('data-category') === category) {
+                                cat.style.display = 'block';
+                            } else {
+                                cat.style.display = 'none';
+                            }
+                        }
+                    });
+                });
+            });
+            
+            // Smooth scroll for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+    <script src="js/main.js"></script>
+    <script src="js/mobile-menu.js"></script>
+</body>
+</html>

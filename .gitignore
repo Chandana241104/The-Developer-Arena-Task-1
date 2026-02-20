@@ -1,0 +1,333 @@
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+*.lnk
+*.log
+*.tmp
+*.temp
+*.cache
+*.pid
+*.seed
+*.pid.lock
+
+# IDE files
+.vscode/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+.idea/
+*.sublime-*
+*.sublime-workspace
+*.sublime-project
+.project
+.classpath
+.settings/
+*.swp
+*.swo
+*~
+*.orig
+
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+.pnpm-debug.log*
+
+# SASS/SCSS
+.sass-cache/
+*.css.map
+*.sass.map
+*.scss.map
+.scss-cache/
+.sass-cache/
+css/*.css.map
+css/*.css.map
+
+# Compiled CSS (if you want to exclude compiled CSS)
+# css/*.css
+# !css/main.css  # If you want to keep main CSS but exclude others
+
+# Images (original/unoptimized)
+images/original/
+images/unoptimized/
+images/raw/
+*.psd
+*.ai
+*.eps
+*.indd
+*.sketch
+*.fig
+*.xd
+*.psb
+*.tiff
+*.bmp
+*.raw
+
+# Video files (if any)
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.flv
+*.wmv
+*.webm
+
+# Audio files (if any)
+*.mp3
+*.wav
+*.aac
+*.flac
+*.m4a
+*.ogg
+
+# Archives
+*.zip
+*.tar.gz
+*.rar
+*.7z
+*.dmg
+*.iso
+*.pkg
+*.deb
+*.rpm
+
+# Environment files
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+.env.*.local
+.env.example
+.env.sample
+
+# Build directories
+dist/
+build/
+out/
+target/
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Logs and databases
+*.log
+*.sql
+*.sqlite
+*.db
+*.db-wal
+*.db-shm
+*.sqlite3
+
+# Python (if you use any Python tools)
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.env/
+.venv/
+ENV/
+env.bak/
+venv.bak/
+pythonenv.*
+
+# Node.js specific
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+lerna-debug.log*
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Backup files
+*.bak
+*.backup
+*.old
+*.orig
+*~
+
+# Testing coverage
+coverage/
+.nyc_output/
+coverage.*
+*.lcov
+.happypack
+.jest
+.eslintcache
+.stylelintcache
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.temp
+*.cache
+*.~lock*
+
+# Project specific
+# Add your project-specific ignores below
+*.private
+secrets/
+keys/
+certificates/
+*.pem
+*.key
+*.crt
+*.cert
+
+# Documentation
+*.pdf
+*.docx
+*.xlsx
+*.pptx
+
+# Fonts (if you download any)
+*.ttf
+*.otf
+*.woff
+*.woff2
+*.eot
+
+# Database dumps
+*.dump
+*.dmp
+*.backup
+
+# Error logs
+error.log
+debug.log
+*.stackdump
+
+# Docker (if you use Docker)
+.dockerignore
+Dockerfile*
+docker-compose*.yml
+*.pid
+*.docker
+
+# GitHub specific
+.github/
+!.github/workflows/
+
+# Netlify specific
+.netlify
+netlify.toml
+
+# Vercel specific
+.vercel
+vercel.json
+
+# Heroku specific
+.heroku
+Procfile
+heroku.yml
+
+# Cloud specific
+.aws/
+.gcloud/
+.azure/
+
+# Secrets and keys
+*.pem
+*.key
+*.crt
+*.cert
+secrets/
+keys/
+private/
+
+# Project specific exclusions (customize these for your restaurant website)
+# If you want to exclude all images except placeholders
+# images/optimized/*
+# !images/optimized/placeholder.jpg
+# !images/optimized/hero-bg.jpg
+
+# If you want to exclude SASS source but keep compiled CSS
+# scss/
+# !scss/  # if you want to keep the folder but not track changes
+
+# If you want to exclude JavaScript source maps
+*.js.map
+*.js.map
+
+# If you have a content folder for blog/cms
+content/
+.forestry/
+.stackbit/
+
+# If you use any CMS
+.cms/
+admin/
+
+# If you use any analytics
+analytics/
+tracking/
+
+# API keys or configuration
+config/local.json
+config/development.json
+config/secrets.json
+*.config.js
+*.config.json
+!.env.example
+
+# PHP specific (if any PHP files)
+*.log
+*.cache
+composer.phar
+vendor/
+
+# Ruby specific (if any Ruby tools)
+*.gem
+*.rbc
+/.config
+.bundle
+Gemfile.lock
+vendor/bundle
+
+# System files
+*.swp
+*.swo
+*.*~
+*.lock
+*.pid
+*.seed
+*.pid.lock
+
+# Downloads folder (if you have one)
+downloads/
+download/
+
+# Archive folder (if you keep old versions)
+archive/
+old/
+backup/
